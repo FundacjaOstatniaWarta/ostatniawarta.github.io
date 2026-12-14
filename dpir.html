@@ -208,22 +208,17 @@
                     <div class="dpir-form-group full-width">
                         <h4 style="margin: 10px 0 5px 0; color: #1a5f4a;">1. Dane Pacjenta (Podopiecznego)</h4>
                     </div>
+
+                    <div class="dpir-form-group full-width">
+                        <p style="margin: 0; font-size: 0.9em; color: #444; background: #fdf8e6; border-left: 4px solid #D4AF37; padding: 10px 15px;"><strong>Ważne:</strong> w formularzu nie podawaj numeru PESEL ani szczegółów choroby. Te informacje zbierzemy osobiście, na papierowym wniosku, podczas pierwszego spotkania.</p>
+                    </div>
                     
-                    <div class="dpir-form-group">
+                    <div class="dpir-form-group full-width">
                         <label for="pacjent_nazwisko">Imię i nazwisko pacjenta</label>
                         <input type="text" id="pacjent_nazwisko" name="Pacjent: Imię i nazwisko" required>
                     </div>
                     
-                    <div class="dpir-form-group">
-                        <label for="pacjent_pesel">PESEL pacjenta</label>
-                        <input type="text" id="pacjent_pesel" name="Pacjent: PESEL" required minlength="11" maxlength="11" pattern="\d{11}" title="Wprowadź 11 cyfr numeru PESEL">
-                        <div id="pesel_error" style="color: #a83232; font-size: 0.85em; margin-top: 5px; display: none; font-weight: bold;">Wprowadzony numer PESEL jest nieprawidłowy (błędna suma kontrolna).</div>
-                    </div>
 
-                    <div class="dpir-form-group full-width">
-                        <label for="pacjent_diagnoza">Rozpoznana choroba / Diagnoza / Orzeczenie o niepełnosprawności</label>
-                        <input type="text" id="pacjent_diagnoza" name="Pacjent: Diagnoza" required>
-                    </div>
 
                     <div class="dpir-form-group">
                         <label for="pacjent_ulica">Ulica i numer domu/mieszkania</label>
@@ -290,7 +285,7 @@
 
                     <div class="dpir-form-group full-width">
                         <label for="oczekiwana_pomoc">Krótki opis potrzeb</label>
-                        <textarea id="oczekiwana_pomoc" name="Oczekiwana pomoc" required minlength="20" placeholder="Napisz, jakiego wsparcia oczekujesz (obecność wolontariusza, dofinansowanie sprzętu/leków, preferowane godziny wizyt itp.). Postaraj się podać trochę szczegółów (min. 20 znaków)..."></textarea>
+                        <textarea id="oczekiwana_pomoc" name="Oczekiwana pomoc" required minlength="20" placeholder="Napisz, jakiego wsparcia oczekujesz (obecność wolontariusza, dofinansowanie sprzętu/leków, preferowane godziny wizyt itp.), min. 20 znaków. Prosimy nie wpisywać tu szczegółów diagnozy – porozmawiamy o nich osobiście."></textarea>
                     </div>
 
                     <div class="dpir-form-group full-width">
@@ -400,49 +395,6 @@
     radioSam.addEventListener('change', toggleZglaszajacy);
     radioInna.addEventListener('change', toggleZglaszajacy);
 
-    // Walidacja PESEL
-    function isValidPesel(pesel) {
-        if (typeof pesel !== 'string' || pesel.length !== 11 || !/^\d+$/.test(pesel)) return false;
-        
-        let weight = [1, 3, 7, 9, 1, 3, 7, 9, 1, 3];
-        let sum = 0;
-        let controlNumber = parseInt(pesel.substring(10, 11));
-        
-        for (let i = 0; i < 10; i++) {
-            sum += parseInt(pesel.substring(i, i + 1)) * weight[i];
-        }
-        sum = sum % 10;
-        return (10 - sum) % 10 === controlNumber;
-    }
-
-    document.getElementById('dpirForm').addEventListener('submit', function(e) {
-        const peselInput = document.getElementById('pacjent_pesel');
-        const peselError = document.getElementById('pesel_error');
-        
-        if (!isValidPesel(peselInput.value)) {
-            e.preventDefault(); // Zatrzymuje wysłanie formularza
-            
-            // Pokazuje wizualny błąd
-            peselError.style.display = 'block';
-            peselInput.style.borderColor = '#a83232';
-            
-            // Wyświetla komunikat
-            alert('Formularz zawiera błędnie wprowadzone dane. Proszę sprawdzić poprawność numeru PESEL.');
-            
-            // Przewija płynnie do pola i ustawia na nim kursor
-            peselInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            peselInput.focus();
-        } else {
-            peselError.style.display = 'none';
-            peselInput.style.borderColor = '#ccc';
-        }
-    });
-
-    // Ukrywanie błędu gdy użytkownik zaczyna poprawiać dane
-    document.getElementById('pacjent_pesel').addEventListener('input', function() {
-        document.getElementById('pesel_error').style.display = 'none';
-        this.style.borderColor = '#ccc';
-    });
 </script>
 
 </body>
