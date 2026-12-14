@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Nikt nie powinien umierać sam – zbiórka dla samotnych seniorów | Fundacja Ostatnia Warta</title>
+    <meta name="description" content="Pomóż nam być przy samotnych, umierających seniorach z małych miejscowości – bez bliskich i bez miejsca w hospicjum. Wesprzyj zbiórkę Fundacji Ostatnia Warta.">
+    <meta name="keywords" content="samotni seniorzy, umierający w samotności, pomoc umierającym, wolontariat przy umierających, zbiórka dla seniorów, fundacja pomoc seniorom, towarzyszenie umierającym">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Nikt nie powinien umierać sam – bądźmy przy zapomnianych seniorach">
+    <meta property="og:description" content="Są seniorzy, którzy odchodzą sami – z dala od dużych miast, bez bliskich i bez miejsca w hospicjum. Pomóż nam do nich dojechać i przy nich zostać.">
+    <meta property="og:url" content="https://ostatniawarta.pl/samotni-seniorzy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ostatniawarta.pl/white_logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="canonical" href="https://ostatniawarta.pl/samotni-seniorzy.html" />
+    <link rel="icon" type="image/png" href="white_logo_200.png">
+    <link rel="apple-touch-icon" href="white_logo_200.png">
+
+    <style>
+        /* Podstawowe style i reset */
+        body { font-family: 'Georgia', serif; line-height: 1.8; margin: 0; padding: 0; color: #333; background-color: #fcfcfc; }
+        a { text-decoration: none; color: #1a5f4a; transition: color 0.3s ease; }
+        h1, h2, h3, h4 { color: #1a5f4a; font-family: 'Arial', sans-serif; }
+        .container { width: 90%; max-width: 1200px; margin: auto; padding: 40px 0; }
+        
+        /* Ciemna, elegancka góra z wycentrowanym logo - POPRAWIONE PADDINGI */
+        header { 
+            background-color: #133a2d; 
+            background-image: linear-gradient(to bottom, rgba(19, 58, 45, 0) 65%, #133a2d 98%), url('tlo_strony.jpg'); 
+            background-position: center top; 
+            background-repeat: no-repeat; 
+            background-size: 100% auto; 
+            color: #fff; 
+            padding-top: 40px; 
+            padding-bottom: 0;
+            text-align: center; 
+            border-bottom: 4px solid #D4AF37; 
+        }
+        
+        /* ZEGAR ZAMIAST PIERŚCIENIA */
+        .logo-wrapper { display: flex; justify-content: center; align-items: center; margin-bottom: 24vw; }
+        .clock-wrapper { position: relative; width: 140px; height: 140px; display: flex; justify-content: center; align-items: center; }
+        .logo-img { width: 100px; height: auto; z-index: 2; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); position: relative; }
+        
+        /* Środek wskazówek */
+        .clock-center { position: absolute; width: 12px; height: 12px; background: #D4AF37; border: 2px solid #133a2d; border-radius: 50%; z-index: 5; }
+        
+        /* Wskazówki zegara */
+        .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
+        .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
+        .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
+
+        .header-titles h1 { font-family: 'Georgia', serif; font-size: 1.8em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; line-height: 1.3; }
+        .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.4em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
+
+        nav { background: rgba(0,0,0,0.2); padding: 15px 0; }
+        nav ul { padding: 0; list-style: none; display: flex; justify-content: center; flex-wrap: wrap; margin: 0; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: #eef7f4; font-weight: bold; text-transform: uppercase; font-family: 'Arial', sans-serif; letter-spacing: 1px; font-size: 0.9em; }
+        nav ul li a:hover { color: #D4AF37; }
+
+        /* WSTĘP */
+        .intro-text { font-size: 1.15em; color: #444; text-align: left; max-width: 900px; margin: 0 auto 40px auto; line-height: 1.8; }
+        
+        .section-heading { font-family: 'Georgia', serif; font-size: 1.8em; color: #1a5f4a; border-bottom: 2px solid #D4AF37; padding-bottom: 10px; margin: 0 0 25px 0; display: inline-block; font-weight: normal; }
+        .heading-wrapper { text-align: center; width: 100%; margin-bottom: 15px; }
+
+        /* GRID ZBIÓREK */
+        .support-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 20px; align-items: stretch; }
+        
+        .support-card { background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid #1a5f4a; padding: 30px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-sizing: border-box; transition: transform 0.3s ease, box-shadow 0.3s ease; overflow-wrap: anywhere; }
+        
+        .support-card h3 { margin-top: 0; font-size: 1.4em; font-family: 'Georgia', serif; margin-bottom: 15px; color: #133a2d; }
+        .support-card p { font-family: 'Arial', sans-serif; font-size: 0.95em; color: #666; line-height: 1.6; margin-bottom: 25px; }
+        
+        /* Box z danymi do przelewu - POPRAWIONE ZAWIJANIE NUMERU */
+        .account-box { background: #f0f7f4; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #d1e8df; overflow: hidden; width: 100%; box-sizing: border-box; }
+        .account-number { font-size: 1.25em; letter-spacing: 1px; word-spacing: 2px; color: #1a5f4a; font-family: 'Arial', sans-serif; font-weight: bold; margin: 15px 0; white-space: normal; word-break: break-word; padding-bottom: 5px; }
+
+        /* Klasy dla przycisków i widgetu */
+        .widget-container { width: 100%; max-width: 600px; margin: 0 auto; }
+        
+        .btn-donate { display: inline-flex; align-items: center; justify-content: center; padding: 12px 25px; border-radius: 6px; text-decoration: none; font-weight: bold; font-family: 'Arial', sans-serif; font-size: 1em; transition: all 0.3s ease; text-align: center; border: none; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 250px; }
+        .btn-donate:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); color: #fff; }
+        
+        /* Kolory przycisków */
+        .bg-p24 { background: #ffffff; border: 1px solid #ddd !important; }
+        .bg-p24:hover { border-color: #1a5f4a !important; }
+        
+        .bg-black { background: #111111; color: #ffffff !important; }
+        .bg-black:hover { background: #333333; }
+
+        /* Kafelki interaktywne */
+        .portal-card { cursor: pointer; text-decoration: none; color: inherit; }
+        .portal-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+
+        .btn-outline { border-color: #1a5f4a; color: #1a5f4a; background: transparent; display: inline-block; padding: 12px 25px; border-radius: 4px; font-weight: bold; font-family: 'Arial', sans-serif; text-decoration: none; border: 2px solid #D4AF37; transition: all 0.3s ease; text-align: center;}
+        .btn-outline:hover { background: #D4AF37; color: #fff; }
+
+        .btn-dark { border-color: #fff; color: #fff; background: transparent; display: inline-block; padding: 10px 20px; margin-top: 20px; border: 2px solid #D4AF37; color: #D4AF37; font-weight: bold; border-radius: 4px; font-family: 'Arial', sans-serif; transition: 0.3s; }
+        .btn-dark:hover { background: #D4AF37; color: #133a2d; }
+
+        /* POPRAWIONA STOPKA */
+        footer { 
+            background-color: #133a2d;
+            background-image: linear-gradient(rgba(19, 58, 45, 0.60), rgba(10, 20, 15, 0.90)), url('secondary_www_logo.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            color: #eef7f4; 
+            padding: 60px 20px 20px; 
+            text-align: center; 
+            margin-top: 50px;
+            border-top: 4px solid #D4AF37;
+        }
+        footer a { color: #D4AF37; text-decoration: none; transition: 0.3s; font-weight: bold; text-shadow: 1px 1px 4px rgba(0,0,0,0.9); }
+        footer a:hover { color: #fff; text-decoration: underline; }
+        footer p { text-shadow: 1px 1px 4px rgba(0,0,0,0.9); }
+        
+        .copyright { border-top: none; margin-top: 0; padding-top: 0; font-size: 0.9em; }
+        .ksiega-link { color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.3); transition: border-color 0.3s; }
+        .ksiega-link:hover { border-bottom-color: #D4AF37; color: #fff; text-decoration: none; }
+        
+        /* Modyfikator dla szerokich kafelków */
+        .wide-card { grid-column: 1 / -1; }
+        .text-link { color: #1a5f4a; text-decoration: underline; font-weight: bold; }
+        .support-card .btn-outline { margin-top: auto; }
+        
+        @media (min-width: 768px) { 
+            .support-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) { 
+            header { 
+                padding-top: 20px; 
+                background-size: cover; 
+                background-position: center 25%; 
+            }
+            .logo-wrapper { 
+                margin-bottom: 200px; 
+            }
+            .header-titles h1 { font-size: 1.5em; }
+            .support-card { padding: 20px; }
+            .intro-text { text-align: left; }
+            .account-number { font-size: 1.1em; letter-spacing: 0px; }
+            .support-card iframe { max-width: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+<header>
+    <div class="container">
+        <div class="logo-wrapper">
+            <a href="index.html">
+                <div class="clock-wrapper">
+                    <div class="clock-center"></div>
+                    <div class="hand hour-hand" id="hourHand"></div>
+                    <div class="hand minute-hand" id="minuteHand"></div>
+                    <img src="white_logo_200.png" alt="Logo Fundacji Ostatnia Warta" class="logo-img"> 
+                </div>
+            </a>
+        </div>
+        
+        <div class="header-titles">
+            <h1>Nikt nie powinien umierać sam</h1>
+            <h2>Bądźmy przy zapomnianych seniorach</h2>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html#o-nas">O Fundacji</a></li>
+                <li><a href="dpir.html">Podopieczni</a></li>
+                <li><a href="zwol.html">Wolontariat</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index.html#wesprzyj">Wesprzyj Nas</a></li>
+                <li><a href="index.html#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="tresc" tabindex="-1">
+
+<section class="container">
+
+    <div class="heading-wrapper">
+        <h2 class="section-heading">Są ludzie, o których nikt już nie pamięta</h2>
+    </div>
+
+    <div class="intro-text">
+        <p>Mieszkają w małych miejscowościach i na wsiach, daleko od dużych miast. Nie mają rodziny ani przyjaciół, którzy mogliby przy nich czuwać. Zabrakło dla nich miejsca w hospicjum. Odchodzą w ciszy – bez nikogo obok.</p>
+        <p><strong>Fundacja „Ostatnia Warta” wierzy, że nikt nie powinien odchodzić w samotności.</strong> Dlatego zbieramy środki, aby nasi wolontariusze mogli docierać także tam, gdzie nikt inny już nie dociera.</p>
+    </div>
+
+    <div class="support-grid">
+
+        <div class="support-card" style="border-top: 4px solid #1a5f4a; justify-content: flex-start;">
+            <h3>Komu pomagamy</h3>
+            <p>Samotnym, ciężko chorym seniorom z małych miejscowości i wsi – osobom bez bliskich, dla których zabrakło miejsca w hospicjum.</p>
+        </div>
+
+        <div class="support-card" style="border-top: 4px solid #1a5f4a; justify-content: flex-start;">
+            <h3>Co robimy</h3>
+            <p>Nasi wolontariusze pełnią przy takich osobach wartę: są obok i czuwają, by w ostatnich dniach życia nikt nie był sam. Nie zastępujemy opieki medycznej ani hospicyjnej – dajemy obecność, spokój i poczucie, że ktoś jest.</p>
+        </div>
+
+        <div class="support-card wide-card" style="border-top: 4px solid #D4AF37;">
+            <h3>Na co przeznaczymy zebrane środki</h3>
+            <ul style="text-align: left; font-family: 'Arial', sans-serif; color: #444; line-height: 1.7; margin: 0 auto 10px auto; max-width: 600px; padding-left: 20px;">
+                <li>dojazdy wolontariuszy do podopiecznych w odległych miejscowościach,</li>
+                <li>najpotrzebniejszą pomoc dla samotnych podopiecznych.</li>
+            </ul>
+            <p style="margin-bottom: 0;">Każda wpłata to kolejne kilometry do kogoś, kto czeka sam.</p>
+        </div>
+
+        <div class="support-card wide-card" id="wesprzyj" style="border-top: 4px solid #a83232; background: #f4f8f6;">
+            <h3 style="color: #a83232;">Stań z nami na Warcie</h3>
+            <p>Zbiórka prowadzona jest w serwisie Zrzutka.pl. Możesz wpłacić dowolną kwotę.</p>
+            <a href="https://zrzutka.pl/9bs3dh" target="_blank" rel="noopener" class="btn-donate bg-black" data-ow-zdarzenie="klik_zrzutka" style="max-width: 360px; font-size: 1.15em; padding: 16px 25px;">
+                Wesprzyj zbiórkę na Zrzutka.pl<span class="sr-only"> (otwiera się w nowej karcie)</span>
+            </a>
+
+            <div class="account-box" style="margin: 30px 0 0 0; max-width: 600px;">
+                <p style="margin: 0 0 5px 0; font-size: 1.05em;"><strong>Wolisz zwykły przelew? Bez prowizji:</strong></p>
+                <p style="margin: 0;"><strong>FUNDACJA „OSTATNIA WARTA”</strong></p>
+                <div class="account-number" style="margin: 10px 0;">PL 61 2530 0008 2049 1089 8921 0001</div>
+                <p style="margin: 0;">Tytuł przelewu: <strong>Darowizna na cele statutowe</strong></p>
+            </div>
+            <p style="margin: 20px 0 0 0;">Inne sposoby wsparcia (BLIK, PayPal, Patronite) znajdziesz na stronie <a href="zbiorki.html" class="text-link">Zbiórki i formy wsparcia</a>.</p>
+        </div>
+
+        <div class="support-card" style="border-top: 4px solid #1a5f4a; justify-content: flex-start;">
+            <h3>Możesz też być przy nich osobiście</h3>
+            <p>Szukamy osób gotowych pełnić wartę przy drugim człowieku. Nie wymagamy wykształcenia medycznego – najważniejsze są empatia, odpowiedzialność i gotowość do obecności.</p>
+            <a href="zwol.html" class="btn-outline">Zostań wolontariuszem</a>
+        </div>
+
+        <div class="support-card" style="border-top: 4px solid #1a5f4a; justify-content: flex-start;">
+            <h3>Kim jesteśmy</h3>
+            <p>Fundacja „Ostatnia Warta” z Gdańska (KRS 0001224367) towarzyszy osobom samotnym, ciężko chorym i umierającym – w domach, szpitalach i hospicjach.</p>
+            <a href="o_fundacji.html" class="btn-outline">Poznaj Fundację</a>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 50px;">
+        <a href="index.html" class="btn-dark" style="color: #5f5f5f; border-color: #ccc;">&larr; Wróć na Stronę Główną</a>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="copyright">
+            <p>&copy; 2026 FUNDACJA OSTATNIA WARTA. <a href="ksiega_znaku.html" class="ksiega-link" style="color: #D4AF37; text-decoration: none;">Wszelkie prawa zastrzeżone.</a></p>
+            <p style="margin-top: 10px;">
+                <a href="index.html" style="text-decoration: none; margin-right: 15px; color: #D4AF37;">Strona Główna</a>
+                <a href="polityka-prywatnosci.html" style="text-decoration: none; margin-right: 15px; color: #D4AF37;">Polityka Prywatności i RODO</a>
+                <a href="regulamin-darowizn.html" style="text-decoration: none; margin-right: 15px; color: #D4AF37;">Regulamin Darowizn</a>
+                <a href="regulamin-pomocy.html" style="text-decoration: none; margin-right: 15px; color: #D4AF37;">Regulamin Świadczenia Pomocy</a>
+                <a href="warunki-korzystania.html" style="text-decoration: none; color: #D4AF37;">Warunki Korzystania</a>
+            </p>
+        </div>
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html">Deklaracja dostępności</a> <a href="polityka-prywatnosci.html#cookies" data-ow-zgody>Ustawienia plików cookie</a></p>
+    </div>
+</footer>
+
+
+</body>
+</html>
