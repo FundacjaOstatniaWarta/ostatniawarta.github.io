@@ -8,6 +8,7 @@
      - link „Ustawienia plików cookie” w stopce (atrybut data-ow-zgody) ponownie otwiera baner.
   2. Zegar w nagłówku: wskazówka godzinowa i minutowa, bez sekundnika
      (ruch co sekundę rozprasza i nie da się go zatrzymać – wymóg dostępności).
+  3. Zdarzenia Google Analytics dla linków z atrybutem data-ow-zdarzenie.
 */
 (function () {
   'use strict';
@@ -115,5 +116,18 @@
     }
 
     if (zapisana !== 'tak' && zapisana !== 'nie') { pokaz(false); }
+  });
+
+  /* 3. Zdarzenia Google Analytics dla ważnych kliknięć, np. przycisku zrzutki:
+        <a href="..." data-ow-zdarzenie="klik_zrzutka">. Zdarzenie można potem
+        oznaczyć w GA4 jako kluczowe i zaimportować do Google Ads jako konwersję. */
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-ow-zdarzenie]') : null;
+    if (!el) { return; }
+    gtag('event', el.getAttribute('data-ow-zdarzenie'), {
+      link_url: el.href || '',
+      miejsce: window.location.pathname,
+      transport_type: 'beacon'
+    });
   });
 }());
