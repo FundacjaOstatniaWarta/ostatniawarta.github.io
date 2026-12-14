@@ -11,7 +11,7 @@ Strona została zaprojektowana w czystym HTML5/CSS3. Pełni rolę informacyjną 
 ## Struktura plików
 - `index.html` - Główny plik strony (one-pager).
 - `polityka-prywatnosci.html` - Podstrona z obowiązkiem informacyjnym RODO.
-- `zbiorki.html` - Podstrona kierująca do zbiórek zewnętrznych (Buy Coffee, Patronite, Zrzutka).
+- `zbiorki.html` - Podstrona kierująca do zbiórek zewnętrznych (Buy Coffee, Patronite, FaniMani, PayPal).
 - `progzad.html` - Podstrona dla tych, co zrozumieli swój błąd i chcą aktywnie zadośćuczynić społęczeństwu. 
 - `projekty.html` - Ciekawe zadania realizowane przez zespół Ostatniej Warty.
 - `robots.txt` - Instrukcje dla robotów sieciowych.
