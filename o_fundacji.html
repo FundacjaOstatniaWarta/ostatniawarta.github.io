@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,7 +55,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; line-height: 1.3; }
         .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.4em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
@@ -75,7 +68,7 @@
         /* WSTĘP i TREŚĆ */
         .content-section { background: #fff; padding: 60px 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; border-top: 4px solid #1a5f4a; max-width: 900px; margin-left: auto; margin-right: auto; }
         
-        .intro-text { font-size: 1.15em; color: #444; text-align: justify; margin: 0 auto 40px auto; line-height: 1.8; }
+        .intro-text { font-size: 1.15em; color: #444; text-align: left; margin: 0 auto 40px auto; line-height: 1.8; }
         .intro-text p { margin-bottom: 20px; }
         
         .section-heading { font-family: 'Georgia', serif; font-size: 1.8em; color: #1a5f4a; border-bottom: 2px solid #D4AF37; padding-bottom: 10px; margin: 0 0 25px 0; display: inline-block; font-weight: normal; }
@@ -126,6 +119,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
 
 <header>
     <div class="container" style="padding: 0 0 0 0;">
@@ -135,7 +129,6 @@
                     <div class="clock-center"></div>
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
-                    <div class="hand second-hand" id="secondHand"></div>
                     <img src="white_logo_200.png" alt="Logo Fundacji Ostatnia Warta" class="logo-img"> 
                 </div>
             </a>
@@ -158,6 +151,8 @@
         </nav>
     </div>
 </header>
+
+<main id="tresc" tabindex="-1">
 
 <section class="container">
     <div class="content-section">
@@ -228,6 +223,8 @@
     </div>
 </section>
 
+</main>
+
 <footer>
     <div class="container">
         <div class="copyright" style="border-top: none; margin-top: 0; padding-top: 0;">
@@ -240,32 +237,10 @@
                 <a href="warunki-korzystania.html" style="text-decoration: none; color: #D4AF37;">Warunki Korzystania</a>
             </p>
         </div>
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html">Deklaracja dostępności</a> <a href="polityka-prywatnosci.html#cookies" data-ow-zgody>Ustawienia plików cookie</a></p>
     </div>
 </footer>
 
-<script>
-    // Zegar
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        const secHand = document.getElementById('secondHand');
-        const minHand = document.getElementById('minuteHand');
-        const hrHand = document.getElementById('hourHand');
-
-        if(secHand) secHand.style.transform = `rotate(${secondDeg}deg)`;
-        if(minHand) minHand.style.transform = `rotate(${minuteDeg}deg)`;
-        if(hrHand) hrHand.style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-</script>
 
 </body>
 </html>

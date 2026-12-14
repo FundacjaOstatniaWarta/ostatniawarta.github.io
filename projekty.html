@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,7 +57,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; line-height: 1.3; }
         .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.4em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
@@ -75,7 +68,7 @@
         nav ul li a:hover { color: #D4AF37; }
 
         /* WSTĘP */
-        .intro-text { font-size: 1.15em; color: #444; text-align: justify; max-width: 900px; margin: 0 auto 40px auto; line-height: 1.8; }
+        .intro-text { font-size: 1.15em; color: #444; text-align: left; max-width: 900px; margin: 0 auto 40px auto; line-height: 1.8; }
         .intro-text .text-link { color: #1a5f4a; text-decoration: underline; font-weight: bold; transition: color 0.3s; }
         .intro-text .text-link:hover { color: #D4AF37; }
         
@@ -122,6 +115,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
 
 <header>
     <div class="container" style="padding: 0 0 0 0;">
@@ -131,7 +125,6 @@
                     <div class="clock-center"></div>
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
-                    <div class="hand second-hand" id="secondHand"></div>
                     <img src="white_logo_200.png" alt="Logo Fundacji Ostatnia Warta" class="logo-img"> 
                 </div>
             </a>
@@ -155,6 +148,8 @@
     </div>
 </header>
 
+<main id="tresc" tabindex="-1">
+
 <section class="container">
 
     <div class="heading-wrapper" style="margin-top: 20px;">
@@ -171,10 +166,10 @@
                 Reprezentacja Fundacji "OSTATNIA WARTA” na ogólnopolskich wydarzeniach opieki długoterminowej i senioralnej w 2026 r.
             </h3>
             
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: left; line-height: 1.8;">
                 W 2026 roku nasza Fundacja realizuje projekt mający na celu wymianę wiedzy i budowanie relacji z kluczowymi podmiotami z sektora medycznego i opiekuńczego. W ramach zadania przedstawiciele Zarządu wezmą udział w trzech ważnych wydarzeniach branżowych: <strong>Targach VIVA SENIORZY! w Poznaniu</strong>, <strong>III Ogólnopolskim Kongresie Opieki Długoterminowej</strong> oraz <strong>XXII Forum Rynku Zdrowia w Warszawie</strong>.
             </p>
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: left; line-height: 1.8;">
                 Obecność na tych kongresach pozwala zgłębiać innowacje technologiczne ułatwiające funkcjonowanie osobom chorym, a zdobyta wiedza (np. w zakresie komunikacji z pacjentem z zaburzoną świadomością i opieki zintegrowanej) jest bezpośrednio wdrażana do naszego autorskiego programu edukacyjnego – <em>Gdańskiej Szkoły Towarzyszenia</em>. To również doskonała przestrzeń do promowania <em>Sitting Service</em> oraz <em>Douli Umierania</em> w ogólnopolskim środowisku opiekuńczym.
             </p>
         </div>
@@ -202,13 +197,13 @@
                 Akcesja i aktywne członkostwo Fundacji "OSTATNIA WARTA” w europejskiej sieci AGE Platform Europe w 2026 r.
             </h3>
             
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: left; line-height: 1.8;">
                 Jako organizacja stawiająca na najwyższe standardy opieki nad osobami starszymi i terminalnie chorymi, dążymy do włączenia się w struktury europejskie. AGE Platform Europe to największa europejska sieć parasolowa z siedzibą w Brukseli, która zrzesza ponad 100 organizacji i jest bezpośrednim partnerem instytucji Unii Europejskiej.
             </p>
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: left; line-height: 1.8;">
                 Projekt objął formalne przystąpienie do organizacji – ratyfikację członkostwa na Walnym Zgromadzeniu w Leuven w czerwcu 2026 r. – oraz aktywny udział w jej kluczowych wydarzeniach: Walnym Zgromadzeniu i Corocznej Konferencji (czerwiec) oraz posiedzeniu grupy roboczej Task Force on Dignified and Healthy Ageing (wrzesień). Transfer unijnego know-how pozwala nam jeszcze skuteczniej rozwijać usługi wolontariatu opiekuńczego (tzw. <em>Sitting Service</em>) w Polsce oraz reprezentować polskie środowiska opiekuńcze na forum europejskim.
             </p>
-            <p style="font-size: 1.05em; color: #444; margin-top: 15px; margin-bottom: 0; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-top: 15px; margin-bottom: 0; text-align: left; line-height: 1.8;">
                 Relacje: <a href="blog1.html" style="text-decoration: underline; font-weight: bold;">Walne Zgromadzenie AGE w Leuven</a>, <a href="blog3.html" style="text-decoration: underline; font-weight: bold;">grupa robocza w Leuven i spotkanie w Paryżu</a>, <a href="blog13.html" style="text-decoration: underline; font-weight: bold;">podsumowanie projektu</a>.
             </p>
         </div>
@@ -237,20 +232,20 @@
                 Mobilna Warta – świadczenie usług opieki wytchnieniowej i Sitting Service dla seniorów na terenie województwa pomorskiego.
             </h3>
             
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: left; line-height: 1.8;">
                 W ramach projektu „Mobilna Warta” przenosimy ideę <em>Sitting Service</em> do domów na terenie całego województwa pomorskiego. Naszym głównym narzędziem nie jest medycyna, lecz niefarmakologiczne wsparcie – asysta, rozmowa i czas poświęcony drugiemu człowiekowi.
             </p>
             
             <p style="font-size: 1.05em; color: #444; margin-bottom: 10px; text-align: left; font-weight: bold;">
                 Co robimy w praktyce?
             </p>
-            <ul style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: justify; line-height: 1.8; padding-left: 20px;">
+            <ul style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: left; line-height: 1.8; padding-left: 20px;">
                 <li style="margin-bottom: 8px;"><strong>Dla podopiecznych (chorych i umierających):</strong> Przełamujemy barierę izolacji. Zapewniamy uważne towarzyszenie w najtrudniejszych chwilach.</li>
                 <li style="margin-bottom: 8px;"><strong>Dla rodzin (opiekunów faktycznych):</strong> Oferujemy profesjonalną opiekę wytchnieniową. Przejmujemy wartę, dając bliskim czas na regenerację i realnie zapobiegając ich wypaleniu.</li>
                 <li><strong>Czas realizacji:</strong> do 31 grudnia 2026 r.</li>
             </ul>
             
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: left; line-height: 1.8;">
                 Docieramy dokładnie tam, gdzie nasza obecność jest najbardziej potrzebna.
             </p>
         </div>
@@ -280,10 +275,10 @@
                 Mobilna Warta: Międzypokoleniowy carpooling integracyjny i patrole wsparcia opiekuńczego.
             </h3>
             
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: left; line-height: 1.8;">
                 W ramach programu "WOLONTARIAT ŁĄCZY POKOLENIA - program regrantingu na rozwój wolontariatu międzypokoleniowego" – edycja 2026, realizujemy innowacyjny projekt mający na celu rozwój wolontariatu międzypokoleniowego i przeciwdziałanie samotności osób u kresu życia. Łączymy naszych wolontariuszy w zbilansowane wiekowo pary działające w formule „Mistrz i Uczeń”.
             </p>
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: left; line-height: 1.8;">
                 Dzięki dotacji uruchomiliśmy mechanizm łączący fizyczną zwinność i sprawność cyfrową młodszych członków zespołu, która płynnie integruje się z życiowym opanowaniem i dojrzałością emocjonalną seniorów (osób powyżej 60. roku życia).
             </p>
         </div>
@@ -316,10 +311,10 @@
                 Mobilna Warta – napędzamy wsparcie: opieka wytchnieniowa dla wykluczonych komunikacyjnie seniorów na terenie województwa pomorskiego.
             </h3>
             
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: left; line-height: 1.8;">
                 Dzięki strategicznemu wsparciu Fundacji ENERGA z Grupy ORLEN skutecznie niwelujemy bariery przestrzenne w dostępie do opieki geriatrycznej i paliatywnej. Pozyskane środki przeznaczamy na zapewnienie mobilności operacyjnej na najbardziej oddalonych obszarach województwa pomorskiego.
             </p>
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 0; text-align: left; line-height: 1.8;">
                 W ramach projektu realizujemy niemedyczną opiekę wytchnieniową, której istotą jest po prostu podawanie obecności drugiemu człowiekowi. Ta bezpośrednia asysta w środowisku domowym pozwala realnie odciążyć bliskich pacjenta i dać im czas na niezbędną regenerację.
             </p>
         </div>
@@ -349,7 +344,7 @@
                 Mobilna Warta: Międzypokoleniowy carpooling integracyjny i patrole wsparcia opiekuńczego seniorów w gminach wiejskich.
             </h3>
             
-            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: justify; line-height: 1.8;">
+            <p style="font-size: 1.05em; color: #444; margin-bottom: 15px; text-align: left; line-height: 1.8;">
                 Projekt odpowiada na trudną sytuację demograficzną i wykluczenie transportowe w gminach wiejskich województwa pomorskiego. Poprzez autorski system międzypokoleniowych patroli „Mobilnej Warty”, docieramy bezpośrednio do oddalonych gmin wiejskich. Osamotnionym osobom dostarczamy obecność a ich opiekunom czas na regenerację.
             </p>
         </div>
@@ -463,6 +458,8 @@
 
 </section>
 
+</main>
+
 <footer>
     <div class="container">
         <div class="copyright" style="border-top: none; margin-top: 0; padding-top: 0;">
@@ -474,32 +471,10 @@
                 <a href="warunki-korzystania.html" style="text-decoration: none; color: #D4AF37;">Warunki Korzystania</a>
             </p>
         </div>
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html">Deklaracja dostępności</a> <a href="polityka-prywatnosci.html#cookies" data-ow-zgody>Ustawienia plików cookie</a></p>
     </div>
 </footer>
 
-<script>
-    // Zegar
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        const secHand = document.getElementById('secondHand');
-        const minHand = document.getElementById('minuteHand');
-        const hrHand = document.getElementById('hourHand');
-
-        if(secHand) secHand.style.transform = `rotate(${secondDeg}deg)`;
-        if(minHand) minHand.style.transform = `rotate(${minuteDeg}deg)`;
-        if(hrHand) hrHand.style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-</script>
 
 </body>
 </html>

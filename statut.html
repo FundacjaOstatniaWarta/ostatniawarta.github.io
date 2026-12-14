@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,7 +55,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; line-height: 1.3; }
         .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.4em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
@@ -75,7 +68,7 @@
         /* WSTĘP i TREŚĆ */
         .content-section { background: #fff; padding: 60px 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; border-top: 4px solid #1a5f4a; max-width: 900px; margin-left: auto; margin-right: auto; }
         
-        .intro-text { font-size: 1.15em; color: #444; text-align: justify; margin: 0 auto 40px auto; line-height: 1.8; }
+        .intro-text { font-size: 1.15em; color: #444; text-align: left; margin: 0 auto 40px auto; line-height: 1.8; }
         .intro-text p { margin-bottom: 20px; }
         .intro-text ol, .intro-text ul { margin-bottom: 20px; padding-left: 20px; }
         .intro-text li { margin-bottom: 10px; }
@@ -127,6 +120,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
 
 <header>
     <div class="container" style="padding: 0 0 0 0;">
@@ -136,7 +130,6 @@
                     <div class="clock-center"></div>
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
-                    <div class="hand second-hand" id="secondHand"></div>
                     <img src="white_logo_200.png" alt="Logo Fundacji Ostatnia Warta" class="logo-img"> 
                 </div>
             </a>
@@ -160,12 +153,14 @@
     </div>
 </header>
 
+<main id="tresc" tabindex="-1">
+
 <section class="container">
     <div class="content-section">
 
         <h1 style="text-align: center; color: #1a5f4a; margin-bottom: 40px; font-family: 'Georgia', serif; font-weight: normal;">STATUT FUNDACJI „OSTATNIA WARTA”</h1>
 
-        <p style="text-align: center; color: #777; font-size: 0.95em; margin-top: -20px; margin-bottom: 40px;">Tekst jednolity przyjęty Uchwałą nr 8/2026 Fundatora z dnia 23.11.2026 r.<br>Wpisany do Krajowego Rejestru Sądowego w dniu 26.11.2026 r. (KRS 0001224367)</p>
+        <p style="text-align: center; color: #5f5f5f; font-size: 0.95em; margin-top: -20px; margin-bottom: 40px;">Tekst jednolity przyjęty Uchwałą nr 8/2026 Fundatora z dnia 23.11.2026 r.<br>Wpisany do Krajowego Rejestru Sądowego w dniu 26.11.2026 r. (KRS 0001224367)</p>
 
         <div class="heading-wrapper" style="margin-top: 0;">
             <h2 class="section-heading">Rozdział I. Postanowienia ogólne</h2>
@@ -313,7 +308,7 @@
                 <li>Przy Fundacji może działać Rada Honorowa jako ciało doradcze, o którym mowa w § 21.</li>
             </ol>
 
-            <h3 style="color: #D4AF37; margin-top: 40px;">A. RADA FUNDACJI</h3>
+            <h3 style="color: #1a5f4a; margin-top: 40px;">A. RADA FUNDACJI</h3>
             <p style="text-align: center; color: #1a5f4a;"><strong>§ 14</strong></p>
             <ol>
                 <li>Rada Fundacji jest organem nadzoru i kontroli oraz organem opiniodawczym Fundacji.</li>
@@ -347,7 +342,7 @@
                 <li>Członkowie Rady Fundacji pełnią swoje funkcje społecznie albo za wynagrodzeniem z tytułu powołania, w wysokości ustalonej przez Fundatora. Członkowie Rady mogą otrzymywać zwrot uzasadnionych kosztów związanych z udziałem w pracach Rady.</li>
             </ol>
 
-            <h3 style="color: #D4AF37; margin-top: 40px;">B. ZARZĄD FUNDACJI</h3>
+            <h3 style="color: #1a5f4a; margin-top: 40px;">B. ZARZĄD FUNDACJI</h3>
             <p style="text-align: center; color: #1a5f4a;"><strong>§ 17</strong></p>
             <ol>
                 <li>Zarząd Fundacji kieruje działalnością Fundacji i reprezentuje ją na zewnątrz.</li>
@@ -391,7 +386,7 @@
                 <li>Postanowień ust. 1–3 nie stosuje się do umów, z których Fundacja uzyskuje wyłącznie korzyść, w szczególności do darowizn na rzecz Fundacji. W takich umowach Fundację reprezentuje Zarząd zgodnie z § 19 ust. 1.</li>
             </ol>
 
-            <h3 style="color: #D4AF37; margin-top: 40px;">C. RADA HONOROWA</h3>
+            <h3 style="color: #1a5f4a; margin-top: 40px;">C. RADA HONOROWA</h3>
             <p style="text-align: center; color: #1a5f4a;"><strong>§ 21</strong></p>
             <ol>
                 <li>Zarząd Fundacji może powoływać w skład Rady Honorowej osoby fizyczne i prawne szczególnie zasłużone dla celów Fundacji lub życia społecznego.</li>
@@ -446,7 +441,7 @@
                 <li>Statut w brzmieniu nadanym niniejszym tekstem jednolitym wchodzi w życie z dniem wpisania zmian do Krajowego Rejestru Sądowego.</li>
             </ol>
 
-            <div style="text-align: right; margin-top: 40px; font-size: 0.9em; color: #777;">
+            <div style="text-align: right; margin-top: 40px; font-size: 0.9em; color: #5f5f5f;">
                 <p><em>Dokument podpisany kwalifikowanym podpisem elektronicznym<br>
                 PRZEMYSŁAW BELCHNEROWSKI<br>
                 23.11.2026 18:17:39 GMT+0100</em></p>
@@ -462,6 +457,8 @@
     </div>
 </section>
 
+</main>
+
 <footer>
     <div class="container">
         <div class="copyright" style="border-top: none; margin-top: 0; padding-top: 0;">
@@ -473,32 +470,10 @@
                 <a href="warunki-korzystania.html" style="text-decoration: none; color: #D4AF37;">Warunki Korzystania</a>
             </p>
         </div>
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html">Deklaracja dostępności</a> <a href="polityka-prywatnosci.html#cookies" data-ow-zgody>Ustawienia plików cookie</a></p>
     </div>
 </footer>
 
-<script>
-    // Zegar
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        const secHand = document.getElementById('secondHand');
-        const minHand = document.getElementById('minuteHand');
-        const hrHand = document.getElementById('hourHand');
-
-        if(secHand) secHand.style.transform = `rotate(${secondDeg}deg)`;
-        if(minHand) minHand.style.transform = `rotate(${minuteDeg}deg)`;
-        if(hrHand) hrHand.style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-</script>
 
 </body>
 </html>

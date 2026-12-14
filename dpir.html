@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,7 +50,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; }
         .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.6em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
@@ -69,9 +62,9 @@
 
         .content-section { background: #fff; padding: 50px 60px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; border-top: 4px solid #1a5f4a; max-width: 900px; margin: 0 auto; box-sizing: border-box; }
         
-        .content-section p { font-size: 1.15em; color: #444; text-align: justify; line-height: 1.8; margin-bottom: 20px; }
+        .content-section p { font-size: 1.15em; color: #444; text-align: left; line-height: 1.8; margin-bottom: 20px; }
         .content-section ul { font-size: 1.15em; color: #444; line-height: 1.8; list-style: none; padding: 0; margin-top: 15px; margin-bottom: 25px; }
-        .content-section ul li { margin-bottom: 12px; padding-left: 25px; position: relative; text-align: justify; }
+        .content-section ul li { margin-bottom: 12px; padding-left: 25px; position: relative; text-align: left; }
         .content-section ul li::before { content: "•"; color: #D4AF37; font-weight: bold; position: absolute; left: 0; top: 0; font-size: 1.2em;}
         
         .content-section h3 { margin-top: 40px; margin-bottom: 20px; font-size: 1.3em; color: #1a5f4a; border-bottom: 2px solid #e2f0ea; padding-bottom: 10px; }
@@ -98,7 +91,7 @@
         
         .dpir-form-group.checkbox-group { flex-direction: row; gap: 15px; align-items: flex-start; margin-top: 10px; }
         .dpir-form-group.checkbox-group input { margin-top: 5px; cursor: pointer; width: auto; transform: scale(1.2); }
-        .dpir-form-group.checkbox-group label { font-weight: normal; font-size: 0.85em; color: #555; text-align: justify; line-height: 1.5; margin-bottom: 0; cursor: pointer; }
+        .dpir-form-group.checkbox-group label { font-weight: normal; font-size: 0.85em; color: #555; text-align: left; line-height: 1.5; margin-bottom: 0; cursor: pointer; }
         
         .submit-btn { background: #133a2d; color: #fff; border: none; padding: 15px 30px; font-size: 1.1em; border-radius: 4px; cursor: pointer; transition: background 0.3s; font-weight: bold; width: 100%; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px; box-sizing: border-box; }
         .submit-btn:hover { background: #D4AF37; color: #133a2d; }
@@ -148,6 +141,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
 
 <header>
     <div class="container" style="padding: 0 0 0 0;">
@@ -157,7 +151,6 @@
                     <div class="clock-center"></div>
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
-                    <div class="hand second-hand" id="secondHand"></div>
                     <img src="white_logo_200.png" alt="Logo Fundacji Ostatnia Warta" class="logo-img" width="100" height="100"> 
                 </div>
             </a>
@@ -179,6 +172,8 @@
         </nav>
     </div>
 </header>
+
+<main id="tresc" tabindex="-1">
 
 <section class="container">
     <div class="content-section">
@@ -239,7 +234,7 @@
                         <label for="pacjent_kod">Kod pocztowy i miejscowość</label>
                         <div style="display: flex; gap: 10px;">
                             <input type="text" id="pacjent_kod" name="Pacjent: Kod pocztowy" required pattern="\d{2}-\d{3}" title="Format kodu: XX-XXX" placeholder="00-000" style="width: 100px;">
-                            <input type="text" id="pacjent_miasto" name="Pacjent: Miejscowość" required placeholder="Miejscowość" style="flex: 1;">
+                            <input type="text" id="pacjent_miasto" aria-label="Miejscowość" name="Pacjent: Miejscowość" required placeholder="Miejscowość" style="flex: 1;">
                         </div>
                     </div>
 
@@ -333,7 +328,7 @@
 
             <div style="flex: 1; min-width: 280px; background: #fff; padding: 35px 25px; border-radius: 8px; border-top: 4px solid #1a5f4a; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; box-sizing: border-box;">
                 <h3 style="margin-top: 0; margin-bottom: 15px; border-bottom: none; color: #1a5f4a; padding-bottom: 0;">Wypożyczalnia sprzętu (Wkrótce)</h3>
-                <p style="font-size: 0.95em; color: #555; margin-bottom: 0; line-height: 1.6; text-align: justify; font-family: 'Arial', sans-serif;">
+                <p style="font-size: 0.95em; color: #555; margin-bottom: 0; line-height: 1.6; text-align: left; font-family: 'Arial', sans-serif;">
                     Niebawem ruszamy z nowatorską wypożyczalnią sprzętu rehabilitacyjnego! Odchodzimy od standardowych rozwiązań na rzecz innowacji. Pracujemy nad pozyskaniem funduszy na wdrożenie m.in. lekkich egzoszkieletów medycznych wspomagających chód po udarach, systemów wirtualnej rzeczywistości (VR) oraz inteligentnych sensorów ruchu. Przenosimy domową neurorehabilitację w XXI wiek!
                 </p>
             </div>
@@ -352,11 +347,13 @@
         </div>
 
         <div style="text-align: center; margin-top: 40px;">
-            <a href="index.html" class="btn-outline" style="border-color: #ccc; color: #777; margin-top: 0;">&larr; Wróć na Stronę Główną</a>
+            <a href="index.html" class="btn-outline" style="border-color: #ccc; color: #5f5f5f; margin-top: 0;">&larr; Wróć na Stronę Główną</a>
         </div>
         
     </div>
 </section>
+
+</main>
 
 <footer>
     <div class="container">
@@ -369,31 +366,11 @@
                 <a href="warunki-korzystania.html" style="text-decoration: none; color: #D4AF37;">Warunki Korzystania</a>
             </p>
         </div>
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html">Deklaracja dostępności</a> <a href="polityka-prywatnosci.html#cookies" data-ow-zgody>Ustawienia plików cookie</a></p>
     </div>
 </footer>
 
 <script>
-    // Zegar
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        const secHand = document.getElementById('secondHand');
-        const minHand = document.getElementById('minuteHand');
-        const hrHand = document.getElementById('hourHand');
-
-        if(secHand) secHand.style.transform = `rotate(${secondDeg}deg)`;
-        if(minHand) minHand.style.transform = `rotate(${minuteDeg}deg)`;
-        if(hrHand) hrHand.style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
 
     // Logika rozwijania pól osoby zgłaszającej
     const radioSam = document.getElementById('zglasza_sam');
