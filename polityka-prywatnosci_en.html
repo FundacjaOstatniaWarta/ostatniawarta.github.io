@@ -18,15 +18,9 @@
     <meta name="twitter:description" content="Discover the Privacy Policy and GDPR rules of the Ostatnia Warta Foundation. Learn how we protect your personal data and use cookies.">
     <meta name="twitter:image" content="https://ostatniawarta.pl/white_logo.png">
 
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <link rel="canonical" href="https://ostatniawarta.pl/polityka-prywatnosci_en.html" />
     <link rel="icon" type="image/png" href="white_logo_200.png">
@@ -65,7 +59,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; }
         .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.6em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
@@ -79,7 +72,7 @@
         .content-section { background: #fff; padding: 40px 60px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; border-top: 4px solid #1a5f4a; }
         
         /* Domyślnie na komputerach tekst jest wyjustowany (równy po bokach) */
-        .content-section p, .content-section ul { font-family: 'Arial', sans-serif; font-size: 1.05em; color: #555; text-align: justify; line-height: 1.8; }
+        .content-section p, .content-section ul { font-family: 'Arial', sans-serif; font-size: 1.05em; color: #555; text-align: left; line-height: 1.8; }
         .content-section li { margin-bottom: 10px; }
         .content-section h2 { border-bottom: 2px solid #e2f0ea; padding-bottom: 10px; margin-top: 40px; margin-bottom: 15px; color: #1a5f4a; font-family: 'Georgia', serif; font-size: 1.5em; }
 
@@ -120,6 +113,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#tresc">Skip to main content</a>
 
 <header>
     <div class="container" style="padding: 0 0 0 0;">
@@ -129,7 +123,6 @@
                     <div class="clock-center"></div>
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
-                    <div class="hand second-hand" id="secondHand"></div>
                     <img src="white_logo_200.png" alt="Ostatnia Warta Foundation Logo" class="logo-img"> 
                 </div>
             </a>
@@ -151,6 +144,8 @@
         </nav>
     </div>
 </header>
+
+<main id="tresc" tabindex="-1">
 
 <section class="container">
     <div class="content-section">
@@ -180,14 +175,15 @@
             <li>The right to restrict processing, the right to data portability, and the right to object.</li>
         </ul>
 
-        <h2>5. Cookies, Analytics, and External Tracking</h2>
+        <h2 id="cookies">5. Cookies, Analytics, and External Tracking</h2>
         <p>Our website uses cookies for the following purposes:</p>
         <ul>
-            <li><strong>Essential:</strong> Necessary for the proper functioning of the website and remembering your cookie consent.</li>
-            <li><strong>Analytical (Google Analytics 4):</strong> We use statistical tools to collect anonymized data about website traffic (e.g., number of visits). Google Analytics does not collect data that allows for direct identification (e.g., surnames or exact IP addresses).</li>
+            <li><strong>Essential:</strong> Necessary for the proper functioning of the website and remembering your cookie choice (stored in your browser).</li>
+            <li><strong>Analytical (Google Analytics 4) – only with your consent:</strong> We use statistical tools to collect anonymized data about website traffic (e.g., number of visits). Google Analytics does not collect data that allows for direct identification (e.g., surnames or exact IP addresses).</li>
+            <li><strong>Ad measurement (Google Ads) – only with your consent:</strong> We use free Google advertising (the Google Ad Grants programme for non-profits). Google Ads cookies let us check whether someone who clicked an ad took an action that matters to us on the website (e.g. viewed our bank details).</li>
             <li><strong>Tracking and Third-Party Cookies:</strong> Please note that external operators we link to (e.g., Zrzutka.pl or payment operators) may use their own cookies and tracking mechanisms (e.g., to measure conversions, analyze payments, or track referral link traffic). When you navigate to a partner's website or interact with their widget, that partner's tracking mechanisms apply. The Foundation may have access to aggregated technical statistics shared by these portals.</li>
         </ul>
-        <p>You can manage your cookie settings or block them entirely directly in your web browser settings at any time.</p>
+        <p>Google Analytics and Google Ads cookies are set only after you give consent in the banner shown on your first visit. Without consent, Google tools run in a limited mode (Google Consent Mode) without setting cookies. You can change your choice or withdraw consent at any time using the "Cookie settings" link in the footer of every page. You can also block cookies in your web browser settings.</p>
 
         <h2>6. Alignment with Terms of Service</h2>
         <p>This Privacy Policy does not exist in a vacuum and constitutes an integral part of the entire legal framework of our website. Using our website is also subject to the general <a href="warunki-korzystania_en.html" style="color: #1a5f4a; text-decoration: underline; font-weight: bold;">Terms of Use</a> and – in the case of financial support – the <a href="regulamin-darowizn_en.html" style="color: #1a5f4a; text-decoration: underline; font-weight: bold;">Donation Terms</a>.</p>
@@ -197,6 +193,8 @@
 
     </div>
 </section>
+
+</main>
 
 <footer>
     <div class="container">
@@ -212,32 +210,10 @@
             </p>
         </div>
 
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html" hreflang="pl">Accessibility statement (in Polish)</a> <a href="polityka-prywatnosci_en.html#cookies" data-ow-zgody>Cookie settings</a></p>
     </div>
 </footer>
 
-<script>
-    // Zegar
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        const secHand = document.getElementById('secondHand');
-        const minHand = document.getElementById('minuteHand');
-        const hrHand = document.getElementById('hourHand');
-
-        if(secHand) secHand.style.transform = `rotate(${secondDeg}deg)`;
-        if(minHand) minHand.style.transform = `rotate(${minuteDeg}deg)`;
-        if(hrHand) hrHand.style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-</script>
 
 </body>
 </html>

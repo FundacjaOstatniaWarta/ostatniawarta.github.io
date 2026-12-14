@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,7 +57,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; line-height: 1.3; }
         .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.4em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
@@ -75,7 +68,7 @@
         nav ul li a:hover { color: #D4AF37; }
 
         /* WSTĘP */
-        .intro-text { font-size: 1.15em; color: #444; text-align: justify; max-width: 900px; margin: 0 auto 40px auto; line-height: 1.8; }
+        .intro-text { font-size: 1.15em; color: #444; text-align: left; max-width: 900px; margin: 0 auto 40px auto; line-height: 1.8; }
         .intro-text .text-link { color: #1a5f4a; text-decoration: underline; font-weight: bold; transition: color 0.3s; }
         .intro-text .text-link:hover { color: #D4AF37; }
         
@@ -92,7 +85,7 @@
         .support-card p { font-family: 'Arial', sans-serif; font-size: 1em; color: #555; line-height: 1.6; margin-bottom: 0; }
 
         .disclaimer-box { background: #fdf8e6; border-left: 4px solid #D4AF37; padding: 25px; margin-top: 20px; margin-bottom: 40px; font-family: 'Arial', sans-serif; color: #333; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);}
-        .disclaimer-box h3 { margin-top: 0; color: #b5952f; border-bottom: none; padding-bottom: 0; font-family: 'Georgia', serif; font-size: 1.4em;}
+        .disclaimer-box h3 { margin-top: 0; color: #7a5c00; border-bottom: none; padding-bottom: 0; font-family: 'Georgia', serif; font-size: 1.4em;}
         .disclaimer-box p { font-size: 1.05em; text-align: left; color: #444; margin-bottom: 0; line-height: 1.6;}
 
         /* NATIVE HTML5 ACCORDION DLA FAQ */
@@ -150,6 +143,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#tresc">Skip to main content</a>
 
 <header>
     <div class="container" style="padding: 0 0 0 0;">
@@ -159,7 +153,6 @@
                     <div class="clock-center"></div>
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
-                    <div class="hand second-hand" id="secondHand"></div>
                     <img src="white_logo_200.png" alt="Ostatnia Warta Foundation Logo" class="logo-img"> 
                 </div>
             </a>
@@ -183,6 +176,8 @@
         </nav>
     </div>
 </header>
+
+<main id="tresc" tabindex="-1">
 
 <section class="container">
     
@@ -283,6 +278,8 @@
 
 </section>
 
+</main>
+
 <footer>
     <div class="container">
         <div class="copyright" style="border-top: none; margin-top: 0; padding-top: 0;">
@@ -295,32 +292,10 @@
                 <a href="warunki-korzystania_en.html" style="text-decoration: none; color: #D4AF37;">Terms of Use</a>
             </p>
         </div>
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html" hreflang="pl">Accessibility statement (in Polish)</a> <a href="polityka-prywatnosci_en.html#cookies" data-ow-zgody>Cookie settings</a></p>
     </div>
 </footer>
 
-<script>
-    // Zegar
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        const secHand = document.getElementById('secondHand');
-        const minHand = document.getElementById('minuteHand');
-        const hrHand = document.getElementById('hourHand');
-
-        if(secHand) secHand.style.transform = `rotate(${secondDeg}deg)`;
-        if(minHand) minHand.style.transform = `rotate(${minuteDeg}deg)`;
-        if(hrHand) hrHand.style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-</script>
 
 </body>
 </html>

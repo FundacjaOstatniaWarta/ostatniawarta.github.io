@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,7 +52,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; }
         .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.6em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
@@ -71,7 +64,7 @@
 
         .content-section { background: #fff; padding: 50px 60px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; border-top: 4px solid #1a5f4a; max-width: 900px; margin: 0 auto; }
         
-        .content-section p { font-size: 1.15em; color: #444; text-align: justify; line-height: 1.8; }
+        .content-section p { font-size: 1.15em; color: #444; text-align: left; line-height: 1.8; }
         .content-section ul { font-size: 1.15em; color: #444; line-height: 1.8; list-style: none; padding: 0; margin-top: 15px; margin-bottom: 25px; }
         .content-section ul li { margin-bottom: 12px; padding-left: 25px; position: relative; }
         .content-section ul li::before { content: "📄"; position: absolute; left: 0; top: 0; }
@@ -118,6 +111,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#tresc">Skip to main content</a>
 
 <header>
     <div class="container" style="padding: 0 0 0 0;">
@@ -127,7 +121,6 @@
                     <div class="clock-center"></div>
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
-                    <div class="hand second-hand" id="secondHand"></div>
                     <img src="white_logo_200.png" alt="Ostatnia Warta Foundation Logo" class="logo-img"> 
                 </div>
             </a>
@@ -150,6 +143,8 @@
         </nav>
     </div>
 </header>
+
+<main id="tresc" tabindex="-1">
 
 <section class="container">
     <div class="content-section">
@@ -209,11 +204,13 @@
         </div>
 
         <div style="text-align: center; margin-top: 40px;">
-            <a href="en.html" class="btn-outline" style="border-color: #ccc; color: #777; margin-top: 0;">&larr; Return to Homepage</a>
+            <a href="en.html" class="btn-outline" style="border-color: #ccc; color: #5f5f5f; margin-top: 0;">&larr; Return to Homepage</a>
         </div>
         
     </div>
 </section>
+
+</main>
 
 <footer>
     <div class="container">
@@ -226,32 +223,10 @@
                 <a href="warunki-korzystania_en.html" style="text-decoration: none; color: #D4AF37;">Terms of Use</a>
             </p>
         </div>
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html" hreflang="pl">Accessibility statement (in Polish)</a> <a href="polityka-prywatnosci_en.html#cookies" data-ow-zgody>Cookie settings</a></p>
     </div>
 </footer>
 
-<script>
-    // Clock
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        const secHand = document.getElementById('secondHand');
-        const minHand = document.getElementById('minuteHand');
-        const hrHand = document.getElementById('hourHand');
-
-        if(secHand) secHand.style.transform = `rotate(${secondDeg}deg)`;
-        if(minHand) minHand.style.transform = `rotate(${minuteDeg}deg)`;
-        if(hrHand) hrHand.style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-</script>
 
 </body>
 </html>

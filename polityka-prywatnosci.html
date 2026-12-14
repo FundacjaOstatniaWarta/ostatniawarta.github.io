@@ -18,15 +18,9 @@
     <meta name="twitter:description" content="Poznaj Politykę Prywatności i zasady RODO Fundacji Ostatnia Warta. Dowiedz się, jak chronimy Twoje dane osobowe i jak wykorzystujemy pliki cookies.">
     <meta name="twitter:image" content="https://ostatniawarta.pl/white_logo.png">
 
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <link rel="canonical" href="https://ostatniawarta.pl/polityka-prywatnosci.html" />
     <link rel="icon" type="image/png" href="white_logo_200.png">
@@ -65,7 +59,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; }
         .header-titles h2 { font-family: 'Georgia', serif; font-size: 1.6em; color: #D4AF37; font-style: italic; margin: 0 0 15px 0; font-weight: normal; }
@@ -79,7 +72,7 @@
         .content-section { background: #fff; padding: 40px 60px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; border-top: 4px solid #1a5f4a; }
         
         /* Domyślnie na komputerach tekst jest wyjustowany (równy po bokach) */
-        .content-section p, .content-section ul { font-family: 'Arial', sans-serif; font-size: 1.05em; color: #555; text-align: justify; line-height: 1.8; }
+        .content-section p, .content-section ul { font-family: 'Arial', sans-serif; font-size: 1.05em; color: #555; text-align: left; line-height: 1.8; }
         .content-section li { margin-bottom: 10px; }
         .content-section h2 { border-bottom: 2px solid #e2f0ea; padding-bottom: 10px; margin-top: 40px; margin-bottom: 15px; color: #1a5f4a; font-family: 'Georgia', serif; font-size: 1.5em; }
 
@@ -120,6 +113,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
 
 <header>
     <div class="container" style="padding: 0 0 0 0;">
@@ -129,7 +123,6 @@
                     <div class="clock-center"></div>
                     <div class="hand hour-hand" id="hourHand"></div>
                     <div class="hand minute-hand" id="minuteHand"></div>
-                    <div class="hand second-hand" id="secondHand"></div>
                     <img src="white_logo_200.png" alt="Logo Fundacji Ostatnia Warta" class="logo-img"> 
                 </div>
             </a>
@@ -151,6 +144,8 @@
         </nav>
     </div>
 </header>
+
+<main id="tresc" tabindex="-1">
 
 <section class="container">
     <div class="content-section">
@@ -180,14 +175,15 @@
             <li>Prawo do ograniczenia przetwarzania, prawo do przenoszenia danych oraz prawo do wniesienia sprzeciwu.</li>
         </ul>
 
-        <h2>5. Pliki Cookies (Ciasteczka), Analityka i Śledzenie Zewnętrzne</h2>
+        <h2 id="cookies">5. Pliki Cookies (Ciasteczka), Analityka i Śledzenie Zewnętrzne</h2>
         <p>Nasza witryna internetowa wykorzystuje pliki cookies (ciasteczka) w następujących celach:</p>
         <ul>
-            <li><strong>Niezbędne:</strong> Służące do prawidłowego funkcjonowania strony oraz zapamiętywania Twojej zgody na ciasteczka.</li>
-            <li><strong>Analityczne (Google Analytics 4):</strong> Korzystamy z narzędzi statystycznych, aby zbierać zanonimizowane dane o ruchu na stronie (np. liczba odwiedzin). Google Analytics nie gromadzi danych pozwalających na bezpośrednią identyfikację (np. nazwisk czy dokładnych adresów IP).</li>
+            <li><strong>Niezbędne:</strong> Służące do prawidłowego funkcjonowania strony oraz zapamiętywania Twojego wyboru dotyczącego plików cookie (zapis w pamięci przeglądarki).</li>
+            <li><strong>Analityczne (Google Analytics 4) – tylko za Twoją zgodą:</strong> Korzystamy z narzędzi statystycznych, aby zbierać zanonimizowane dane o ruchu na stronie (np. liczba odwiedzin). Google Analytics nie gromadzi danych pozwalających na bezpośrednią identyfikację (np. nazwisk czy dokładnych adresów IP).</li>
+            <li><strong>Pomiar skuteczności reklam (Google Ads) – tylko za Twoją zgodą:</strong> Korzystamy z bezpłatnych reklam Google (program Google Ad Grants dla organizacji pozarządowych). Pliki cookie Google Ads pozwalają nam sprawdzić, czy osoba, która kliknęła reklamę, wykonała na stronie ważne dla nas działanie (np. wyświetliła dane do przelewu).</li>
             <li><strong>Śledzące i zewnętrzne (Third-party cookies):</strong> Zwracamy uwagę, że zewnętrzni operatorzy, do których linkujemy (np. Zrzutka.pl czy operatorzy płatności), mogą stosować własne pliki cookies i mechanizmy śledzące (np. w celu mierzenia konwersji, analizy wpłat lub śledzenia ruchu z linków referencyjnych). Z chwilą przejścia na stronę partnera lub interakcji z jego widżetem, zastosowanie mają mechanizmy śledzące tego partnera. Fundacja może mieć dostęp do zagregowanych statystyk technicznych udostępnianych przez te portale.</li>
         </ul>
-        <p>W każdej chwili mogą Państwo zarządzać ustawieniami cookies lub całkowicie je zablokować bezpośrednio w ustawieniach swojej przeglądarki internetowej.</p>
+        <p>Pliki cookie Google Analytics i Google Ads zapisujemy wyłącznie po wyrażeniu zgody w banerze wyświetlanym przy pierwszej wizycie. Bez zgody narzędzia Google działają w trybie ograniczonym (Google Consent Mode), bez zapisywania plików cookie. Swój wybór możesz w każdej chwili zmienić lub wycofać zgodę – służy do tego link „Ustawienia plików cookie” w stopce każdej strony. Pliki cookie możesz też zablokować w ustawieniach swojej przeglądarki internetowej.</p>
 
         <h2>6. Ujednolicenie z Regulaminami Serwisu</h2>
         <p>Niniejsza Polityka Prywatności nie funkcjonuje w próżni i stanowi integralną część całego systemu prawnego naszej witryny. Korzystanie z naszej strony internetowej podlega również ogólnym <a href="warunki-korzystania.html" style="color: #1a5f4a; text-decoration: underline; font-weight: bold;">Warunkom Korzystania (Regulaminowi Serwisu)</a> oraz – w przypadku wsparcia finansowego – <a href="regulamin-darowizn.html" style="color: #1a5f4a; text-decoration: underline; font-weight: bold;">Regulaminowi Darowizn</a>.</p>
@@ -197,6 +193,8 @@
 
     </div>
 </section>
+
+</main>
 
 <footer>
     <div class="container">
@@ -212,32 +210,10 @@
             </p>
         </div>
 
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html">Deklaracja dostępności</a> <a href="polityka-prywatnosci.html#cookies" data-ow-zgody>Ustawienia plików cookie</a></p>
     </div>
 </footer>
 
-<script>
-    // Zegar
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        const secHand = document.getElementById('secondHand');
-        const minHand = document.getElementById('minuteHand');
-        const hrHand = document.getElementById('hourHand');
-
-        if(secHand) secHand.style.transform = `rotate(${secondDeg}deg)`;
-        if(minHand) minHand.style.transform = `rotate(${minuteDeg}deg)`;
-        if(hrHand) hrHand.style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-</script>
 
 </body>
 </html>

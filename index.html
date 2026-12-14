@@ -25,14 +25,9 @@
     <link rel="icon" type="image/png" href="white_logo_200.png">
     <link rel="apple-touch-icon" href="white_logo_200.png">
 
+    <link rel="stylesheet" href="wspolne.css">
+    <script src="wspolne.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3VQ06C7HQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-Z3VQ06C7HQ');
-      gtag('config', 'AW-18086071578');
-    </script>
 
     <style>
         /* Podstawowe style i reset */
@@ -42,27 +37,6 @@
         
         .container { width: 90%; max-width: 1200px; margin: auto; padding: 0; }
         
-        /* Zmiany dla Google Translate Widget */
-        .top-bar {
-            background-color: #0d2a20; /* Jeszcze ciemniejsza zieleń niż header */
-            padding: 5px 0;
-            text-align: right;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .top-bar .container {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-        }
-
-        #google_translate_element {
-            display: inline-block;
-        }
-
-        /* Ukrywanie górnej ramki Google (często się pojawia po wdrożeniu) */
-        body { top: 0 !important; }
-        .skiptranslate iframe { display: none !important; }
         
         /* Ciemna, elegancka góra z wycentrowanym logo - ZMIENIONE TŁO, ZMIENIONY PADDING */
         header { 
@@ -72,7 +46,7 @@
             background-repeat: no-repeat; 
             background-size: 100% auto; 
             color: #fff; 
-            padding-top: 20px; /* Zmniejszony padding, by zrobić miejsce na top-bar */
+            padding-top: 20px;
             padding-bottom: 0;
             text-align: center; 
             border-bottom: 4px solid #D4AF37; 
@@ -86,7 +60,6 @@
         .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; z-index: 4; border-radius: 4px; transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44); }
         .hour-hand { width: 6px; height: 40px; margin-left: -3px; background: #133a2d; border: 1px solid #fff; }
         .minute-hand { width: 4px; height: 65px; margin-left: -2px; background: #D4AF37; }
-        .second-hand { width: 2px; height: 75px; margin-left: -1px; background: #a83232; z-index: 3; }
 
         .header-titles { background-color: transparent; padding-top: 10px; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8); }
         .header-titles h1 { font-family: 'Georgia', serif; font-size: 2.2em; margin: 10px 0 5px 0; font-weight: normal; color: #fff; letter-spacing: 1px; }
@@ -102,7 +75,7 @@
         .heading-wrapper { text-align: center; width: 100%; margin-bottom: 15px; }
         .section-heading { font-family: 'Georgia', serif; font-size: 1.8em; color: #1a5f4a; border-bottom: 2px solid #D4AF37; padding-bottom: 10px; margin: 0 0 15px 0; display: inline-block; font-weight: normal; }
         
-        .section-desc { font-family: 'Georgia', serif; font-size: 1.15em; color: #555; text-align: justify; max-width: 900px; margin: 0 auto 30px auto; line-height: 1.8; }
+        .section-desc { font-family: 'Georgia', serif; font-size: 1.15em; color: #555; text-align: left; max-width: 900px; margin: 0 auto 30px auto; line-height: 1.8; }
 
         /* Style linków tekstowych */
         .text-link { color: #1a5f4a; text-decoration: underline; font-weight: bold; transition: color 0.3s; }
@@ -119,7 +92,7 @@
         .mission-item:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-left-color: #D4AF37; }
         .mission-item h4 { margin: 0 0 10px 0; color: #133a2d; font-family: 'Georgia', serif; font-size: 1.25em; border-bottom: 2px solid #D4AF37; padding-bottom: 5px; display: inline-block; transition: color 0.3s ease; }
         .mission-item:hover h4 { color: #a83232; }
-        .mission-item p { font-family: 'Georgia', serif; font-size: 1.1em; color: #555; margin-bottom: 0; line-height: 1.8; text-align: justify; transition: color 0.3s ease; flex-grow: 1; }
+        .mission-item p { font-family: 'Georgia', serif; font-size: 1.1em; color: #555; margin-bottom: 0; line-height: 1.8; text-align: left; transition: color 0.3s ease; flex-grow: 1; }
         .mission-item span { display: inline-block; margin-top: 15px; color: #a83232; font-weight: bold; font-family: 'Arial', sans-serif; font-size: 0.95em; transition: 0.3s; }
         .mission-item:hover span { color: #1a5f4a; }
 
@@ -148,10 +121,6 @@
         .contact-info p { margin: 5px 0; font-family: 'Arial', sans-serif; font-size: 0.95em; }
         .copyright { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 30px; padding-top: 20px; font-size: 0.9em; }
         
-        #cookie-banner { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background-color: #133a2d; color: #fff; text-align: center; padding: 15px; z-index: 9999; box-shadow: 0 -4px 15px rgba(0,0,0,0.3); font-family: 'Arial', sans-serif;}
-        #cookie-banner p { margin: 0; font-size: 0.9em; display: inline-block; vertical-align: middle; max-width: 800px; line-height: 1.5;}
-        #cookie-banner button { margin-left: 20px; background-color: #D4AF37; color: #133a2d; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; vertical-align: middle; transition: 0.3s;}
-        #cookie-banner button:hover { background-color: #fff; }
 
         /* Style dla przycisku pływającego WhatsApp */
         .whatsapp-float {
@@ -160,7 +129,7 @@
             height: 60px;
             bottom: 40px;
             left: 40px;
-            background-color: #25d366;
+            background-color: #0f7a3f;
             color: #FFF;
             border-radius: 50px;
             text-align: center;
@@ -191,11 +160,9 @@
                 background-size: cover; 
                 background-position: center 25%; 
             }
-            .top-bar { padding: 10px 0; text-align: center; justify-content: center; }
             .logo-wrapper { 
                 margin-bottom: 200px; 
             }
-            #cookie-banner button { margin-top: 15px; margin-left: 0; display: block; width: 100%; } 
             section { padding: 40px 10px; }
             .section-desc, .mission-item p { text-align: left; font-size: 1.05em; }
             .header-titles h1 { font-size: 1.8em; }
@@ -220,12 +187,7 @@
     </style>
 </head>
 <body>
-
-<div class="top-bar">
-    <div class="container">
-        <div id="google_translate_element"></div>
-    </div>
-</div>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
 
 <header>
     <div class="container">
@@ -234,7 +196,6 @@
                 <div class="clock-center"></div>
                 <div class="hand hour-hand" id="hourHand"></div>
                 <div class="hand minute-hand" id="minuteHand"></div>
-                <div class="hand second-hand" id="secondHand"></div>
                 <img src="white_logo_200.png" alt="Logo Fundacji Ostatnia Warta" class="logo-img" width="100" height="100"> 
             </div>
         </div>
@@ -255,11 +216,13 @@
                 <li><a href="#wesprzyj" style="text-decoration: none;">Wesprzyj</a></li>
                 <li><a href="projekty.html" style="text-decoration: none;">Projekty</a></li>
                 <li><a href="#kontakt" style="text-decoration: none;">Kontakt</a></li>
-                <li><a href="en.html" style="text-decoration: none; color: #D4AF37;">🇬🇧 EN</a></li>
+                <li><a href="en.html" lang="en" hreflang="en" style="text-decoration: none; color: #D4AF37;"><span aria-hidden="true">🇬🇧 </span>EN<span class="sr-only"> – English version</span></a></li>
             </ul>
         </nav>
     </div>
 </header>
+
+<main id="tresc" tabindex="-1">
 
 <section id="o-nas" class="bg-white">
     <div class="container">
@@ -273,7 +236,7 @@
         
         <div class="mission-grid">
             <div class="mission-item span-2-row" style="position: relative;">
-                <a href="https://youth.europa.eu/volunteering/organisations_en" target="_blank" rel="noopener noreferrer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></a>
+                <a href="https://youth.europa.eu/volunteering/organisations_en" target="_blank" rel="noopener noreferrer" aria-label="Europejski Korpus Solidarności – Znak Jakości: sprawdź w Europejskim Portalu Młodzieżowym (otwiera się w nowej karcie)" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></a>
                 <h4 style="position: relative; z-index: 2; pointer-events: none;">Europejski Korpus Solidarności – Znak Jakości</h4>
                 
                 <div style="display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; pointer-events: none; margin: 15px 0;">
@@ -296,7 +259,7 @@
             </div>
             
             <div class="mission-item span-2-row" style="position: relative;">
-                <a href="https://www.age-platform.eu/" target="_blank" rel="noopener noreferrer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></a>
+                <a href="https://www.age-platform.eu/" target="_blank" rel="noopener noreferrer" aria-label="AGE Platform Europe – odwiedź stronę AGE (otwiera się w nowej karcie)" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></a>
                 <h4 style="position: relative; z-index: 2; pointer-events: none;">AGE Platform Europe</h4>
                 
                 <div style="display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; pointer-events: none; margin: 15px 0;">
@@ -425,6 +388,8 @@
     </div>
 </section>
 
+</main>
+
 <footer id="kontakt">
     <div class="container">
         <h2 style="font-family: 'Georgia', serif; font-weight: normal; margin-bottom: 40px;">Kontakt i Dane Rejestrowe</h2>
@@ -459,7 +424,7 @@
                 <br>
 
                 <p><strong>Napisz do nas:</strong></p>
-                <a href="https://wa.me/message/6LODD5FN5BPTN1" target="_blank" style="display: inline-flex; align-items: center; background-color: #25d366; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-weight: bold; font-family: 'Arial', sans-serif; margin-bottom: 15px;">
+                <a href="https://wa.me/message/6LODD5FN5BPTN1" target="_blank" style="display: inline-flex; align-items: center; background-color: #0f7a3f; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-weight: bold; font-family: 'Arial', sans-serif; margin-bottom: 15px;">
                     <svg style="width: 20px; height: 20px; margin-right: 8px; fill: white;" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.126.549 4.195 1.594 6.015L.141 24l6.094-1.602c1.781.984 3.797 1.503 5.796 1.503 6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 21.906c-1.802 0-3.578-.483-5.123-1.406l-.366-.216-3.804.998.984-3.708-.234-.375C2.457 15.688 1.969 13.886 1.969 12.031c0-5.555 4.507-10.062 10.062-10.062 5.555 0 10.062 4.507 10.062 10.062s-4.507 10.062-10.062 10.062zm5.526-7.53c-.303-.15-1.785-.88-2.062-.984-.277-.103-.483-.15-.684.15-.202.3-.778.984-.954 1.185-.176.202-.352.227-.655.077-1.543-.762-2.583-1.391-3.56-2.618-.258-.323-.028-.497.124-.649.136-.136.303-.352.455-.527.15-.176.202-.303.303-.504.103-.202.052-.377-.024-.527-.077-.15-.684-1.649-.938-2.257-.246-.595-.497-.514-.684-.524-.176-.009-.377-.009-.578-.009-.202 0-.527.077-.804.377-.277.303-1.055 1.031-1.055 2.514 0 1.483 1.08 2.917 1.231 3.118.15.202 2.126 3.243 5.148 4.545 1.83.788 2.541.854 3.442.716.711-.108 2.219-.906 2.533-1.781.314-.875.314-1.625.22-1.781-.094-.156-.346-.248-.649-.398z"/></svg>
                     Czat z Fundacją
                 </a><br>
@@ -493,16 +458,16 @@
 
                 <h3 style="color: #fff; font-family: 'Georgia', serif; font-weight: normal; margin-top: 30px; margin-bottom: 15px;">Napisz do nas</h3>
                 <form action="https://formspree.io/f/maqpngoy" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
-                    <input type="text" name="Imię" placeholder="Twoje imię / organizacja" required style="padding: 10px; border: none; border-radius: 4px; font-family: 'Arial', sans-serif;">
-                    <input type="email" name="Email" placeholder="Twój adres e-mail" required style="padding: 10px; border: none; border-radius: 4px; font-family: 'Arial', sans-serif;">
-                    <textarea name="Wiadomość" rows="3" placeholder="W czym możemy pomóc?" required style="padding: 10px; border: none; border-radius: 4px; font-family: 'Arial', sans-serif; resize: vertical;"></textarea>
+                    <input type="text" aria-label="Twoje imię / organizacja" name="Imię" placeholder="Twoje imię / organizacja" required style="padding: 10px; border: none; border-radius: 4px; font-family: 'Arial', sans-serif;">
+                    <input type="email" aria-label="Twój adres e-mail" name="Email" placeholder="Twój adres e-mail" required style="padding: 10px; border: none; border-radius: 4px; font-family: 'Arial', sans-serif;">
+                    <textarea aria-label="W czym możemy pomóc?" name="Wiadomość" rows="3" placeholder="W czym możemy pomóc?" required style="padding: 10px; border: none; border-radius: 4px; font-family: 'Arial', sans-serif; resize: vertical;"></textarea>
                     <button type="submit" style="border: none; cursor: pointer; padding: 12px; font-size: 0.95em; margin: 0; background: #D4AF37; color: #133a2d; font-weight: bold; border-radius: 4px; transition: 0.3s;" onmouseover="this.style.background='#fff'" onmouseout="this.style.background='#D4AF37'">Wyślij wiadomość</button>
                 </form>
             </div>
         </div>
 
         <div class="copyright">
-            <p style="font-size: 0.85em; margin-bottom: 15px; color: #a3c2b5; line-height: 1.4; text-align: justify;">
+            <p style="font-size: 0.85em; margin-bottom: 15px; color: #a3c2b5; line-height: 1.4; text-align: left;">
                 <strong>Zastrzeżenie:</strong> Fundacja „Ostatnia Warta” i jej wolontariusze świadczą wyłącznie wsparcie niemedyczne. Nie udzielamy świadczeń zdrowotnych, nie stawiamy diagnoz ani nie podejmujemy decyzji terapeutycznych. Nasza działalność uzupełnia, a nie zastępuje opiekę medyczną i hospicyjną.
             </p>
             
@@ -514,58 +479,13 @@
                 <a href="warunki-korzystania.html" style="text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#D4AF37'">Warunki Korzystania</a>
             </p>
         </div>
+        <p class="ow-stopka-dodatkowa"><a href="deklaracja-dostepnosci.html">Deklaracja dostępności</a> <a href="polityka-prywatnosci.html#cookies" data-ow-zgody>Ustawienia plików cookie</a></p>
     </div>
 </footer>
-
-<div id="cookie-banner">
-    <p>
-        Nasza witryna używa plików cookie do celów analitycznych, by lepiej docierać do potrzebujących. 
-        Szczegóły w naszej <a href="polityka-prywatnosci.html" style="color: #D4AF37; text-decoration: underline;">Polityce Prywatności</a>.
-    </p>
-    <button onclick="acceptCookies()">Rozumiem i akceptuję</button>
-</div>
-
-<script type="text/javascript">
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({
-    pageLanguage: 'pl',
-    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-  }, 'google_translate_element');
-}
-</script>
-<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <a href="https://wa.me/message/6LODD5FN5BPTN1" class="whatsapp-float" target="_blank" title="Skontaktuj się z nami na WhatsApp">
     <svg class="whatsapp-icon" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.126.549 4.195 1.594 6.015L.141 24l6.094-1.602c1.781.984 3.797 1.503 5.796 1.503 6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 21.906c-1.802 0-3.578-.483-5.123-1.406l-.366-.216-3.804.998.984-3.708-.234-.375C2.457 15.688 1.969 13.886 1.969 12.031c0-5.555 4.507-10.062 10.062-10.062 5.555 0 10.062 4.507 10.062 10.062s-4.507 10.062-10.062 10.062zm5.526-7.53c-.303-.15-1.785-.88-2.062-.984-.277-.103-.483-.15-.684.15-.202.3-.778.984-.954 1.185-.176.202-.352.227-.655.077-1.543-.762-2.583-1.391-3.56-2.618-.258-.323-.028-.497.124-.649.136-.136.303-.352.455-.527.15-.176.202-.303.303-.504.103-.202.052-.377-.024-.527-.077-.15-.684-1.649-.938-2.257-.246-.595-.497-.514-.684-.524-.176-.009-.377-.009-.578-.009-.202 0-.527.077-.804.377-.277.303-1.055 1.031-1.055 2.514 0 1.483 1.08 2.917 1.231 3.118.15.202 2.126 3.243 5.148 4.545 1.83.788 2.541.854 3.442.716.711-.108 2.219-.906 2.533-1.781.314-.875.314-1.625.22-1.781-.094-.156-.346-.248-.649-.398z"/></svg>
 </a>
-<script>
-    function updateClock() {
-        const now = new Date();
-        const second = now.getSeconds();
-        const minute = now.getMinutes();
-        const hour = now.getHours();
-
-        const secondDeg = ((second / 60) * 360);
-        const minuteDeg = ((minute / 60) * 360) + ((second / 60) * 6);
-        const hourDeg = ((hour / 12) * 360) + ((minute / 60) * 30);
-
-        document.getElementById('secondHand').style.transform = `rotate(${secondDeg}deg)`;
-        document.getElementById('minuteHand').style.transform = `rotate(${minuteDeg}deg)`;
-        document.getElementById('hourHand').style.transform = `rotate(${hourDeg}deg)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-    
-    function acceptCookies() {
-        localStorage.setItem('cookiesAccepted', 'true');
-        document.getElementById('cookie-banner').style.display = 'none';
-    }
-    window.onload = function() {
-        if (!localStorage.getItem('cookiesAccepted')) {
-            document.getElementById('cookie-banner').style.display = 'block';
-        }
-    };
-</script>
 
 </body>
 </html>
